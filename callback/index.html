@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tesla OAuth 回调</title>
+<style>body{font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:900px;margin:40px auto;padding:0 16px}
+code,textarea{font-family:Consolas,monospace;font-size:14px;width:100%}
+textarea{height:120px} .ok{color:#0a7d32} .bad{color:#b3261e}</style>
+<h2 id="t">读取回调参数…</h2>
+<p>把下面的完整地址复制，发回给助手（或自己保存）：</p>
+<textarea id="u" readonly></textarea>
+<p id="s"></p>
+<script>
+const u = location.href;
+document.getElementById('u').value = u;
+const q = new URLSearchParams(location.search);
+const code = q.get('code'), state = q.get('state'), err = q.get('error');
+const t = document.getElementById('t'), s = document.getElementById('s');
+if (err) { t.textContent = 'Tesla 返回错误'; t.className='bad'; s.textContent = 'error=' + err + ' ' + (q.get('error_description')||''); }
+else if (code) { t.textContent = '✅ 已收到授权码（code 只能使用一次，请立刻发回）'; t.className='ok';
+  s.textContent = 'state=' + (state||'(无)') + '  |  code 长度 ' + code.length; }
+else { t.textContent = '没有 code 参数'; t.className='bad'; }
+</script>
